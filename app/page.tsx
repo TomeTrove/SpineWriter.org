@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaDiscord, FaGithub } from "react-icons/fa6";
 import IconLink from "@/components/IconLink";
+import { fetchLatestRelease } from "@/lib/release-data";
 import { site } from "@/lib/site";
 
 const features = [
@@ -36,7 +37,9 @@ const features = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const release = await fetchLatestRelease();
+
   return (
     <>
       <section className="hero">
@@ -51,12 +54,15 @@ export default function Home() {
             repetitive parts in Rhai, and let an AI assistant work on your book through MCP.
           </p>
           <div className="cta-row">
-            <a href={site.releases} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <Link href="/download/" className="btn btn-primary">
               Download SpineWriter
-            </a>
+            </Link>
             <IconLink href={site.github} label="View on GitHub" icon={FaGithub} />
             <IconLink href={site.discord} label="Join the Discord" icon={FaDiscord} />
           </div>
+          <p className="release-note">
+            {release.version ? `Latest release ${release.version}` : "Latest release"} · Windows, macOS, Linux
+          </p>
 
           </div>
 

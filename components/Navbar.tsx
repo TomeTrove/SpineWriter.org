@@ -66,9 +66,9 @@ export default function Navbar() {
           </a>
           <div className="nav-actions">
             <ThemeToggle />
-            <a href={site.releases} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <Link href="/download/" className="btn btn-primary">
               Download
-            </a>
+            </Link>
           </div>
         </nav>
       </div>
