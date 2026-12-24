@@ -180,6 +180,54 @@ pre {
   height: 18px;
 }
 
+/* Icon-only link with a tooltip that shows on hover and keyboard focus. */
+.icon-link {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.icon-link:hover {
+  background: var(--bg-elev);
+}
+
+.icon-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-link::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.icon-link:hover::after,
+.icon-link:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 /* ---------- Navbar ---------- */
 .nav {
   position: sticky;
@@ -277,24 +325,39 @@ pre {
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  text-align: center;
-  padding: clamp(3rem, 8vw, 6rem) 0 3rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 7vw, 5rem);
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: -10%;
-  width: min(900px, 140%);
-  height: 520px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  pointer-events: none;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+}
+
+.hero .lede {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+}
+
+.hero .cta-row {
+  justify-content: flex-start;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
 }
 
 .eyebrow {
@@ -329,7 +392,7 @@ pre {
 }
 
 .hero-mock {
-  margin: 3.5rem auto 0;
+  margin: 0;
   max-width: 960px;
   text-align: left;
   border: 1px solid var(--border);

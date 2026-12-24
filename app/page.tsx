@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { FaDiscord, FaGithub } from "react-icons/fa6";
+import IconLink from "@/components/IconLink";
 import { site } from "@/lib/site";
 
 const features = [
@@ -38,15 +40,12 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="container">
+        <div className="container hero-grid">
+          <div className="hero-copy">
           <a href={site.github} className="eyebrow" target="_blank" rel="noopener noreferrer">
             Open source · {site.license} · Windows, macOS, Linux
           </a>
-          <h1>
-            The modern EPUB editor,
-            <br />
-            with AI built in.
-          </h1>
+          <h1>Edit your EPUBs in an editor built for books.</h1>
           <p className="lede">
             SpineWriter is a modern replacement for Sigil. Edit chapters, metadata and files in a focused editor, script the
             repetitive parts in Rhai, and let an AI assistant work on your book through MCP.
@@ -55,12 +54,10 @@ export default function Home() {
             <a href={site.releases} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
               Download SpineWriter
             </a>
-            <a href={site.github} className="btn" target="_blank" rel="noopener noreferrer">
-              View on GitHub
-            </a>
-            <a href={site.discord} className="btn" target="_blank" rel="noopener noreferrer">
-              Join the Discord
-            </a>
+            <IconLink href={site.github} label="View on GitHub" icon={FaGithub} />
+            <IconLink href={site.discord} label="Join the Discord" icon={FaDiscord} />
+          </div>
+
           </div>
 
           <div className="hero-mock" role="img" aria-label="Illustration of the SpineWriter source editor">
